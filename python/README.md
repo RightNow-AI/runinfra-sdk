@@ -1,6 +1,9 @@
-# RunInfra Python SDK
+# RightNow Python SDK
 
-Access optimized RunInfra deployments through the verified public gateway.
+Call [RightNow](https://www.rightnowai.co) open models and deployments through the verified public gateway.
+
+The package keeps its earlier name, `runinfra` on PyPI, and so do the `RunInfra` client class and the `RUNINFRA_API_KEY`
+variable, so code that uses them keeps working. Guide: https://www.rightnowai.co/docs/sdks/open-models/native-python
 
 Requires Python 3.9 or newer.
 
@@ -10,7 +13,7 @@ Requires Python 3.9 or newer.
 pip install runinfra
 ```
 
-## Modality status (v0.3.2)
+## Modality status (v0.3.3)
 
 This SDK is in **beta**. The surfaces below have different verification levels:
 
@@ -32,7 +35,7 @@ error instead of silently falling back to another operation.
 ## Create a client
 
 Use a workspace-scoped key to reach verified active deployments through the `model` field.
-In the RunInfra dashboard, open Settings, API Keys, Create key, and keep Scope set to Workspace.
+Get a workspace API key from RightNow: the quickstart shows how (https://www.rightnowai.co/docs/open-models/quickstart#get-a-workspace-api-key).
 
 The Deploy tab can create a pipeline-scoped key for one optimized pipeline.
 The one-time secret is shown once after creation. Store it as `RUNINFRA_API_KEY`
@@ -68,7 +71,7 @@ client = RunInfra(
 
 The default base URL is `https://api.runinfra.ai/v1`.
 `pipeline_id` is stripped and URL-encoded before it is added to the base URL. Use either `pipeline_id` with the default base URL, or a pipeline-scoped `base_url` such as `https://api.runinfra.ai/v1/pipe_123`. If both point to the same pipeline, the SDK keeps the URL scoped once.
-RunInfra generated native SDK snippets prefer `pipeline_id` with the root `https://api.runinfra.ai/v1` base URL. OpenAI-compatible snippets use the pipeline-scoped base URL because the OpenAI SDK has no RunInfra pipeline option.
+Generated native SDK snippets prefer `pipeline_id` with the root `https://api.runinfra.ai/v1` base URL. OpenAI-compatible snippets use the pipeline-scoped base URL because the OpenAI SDK has no pipeline option.
 Custom base URLs must use `http` or `https`. Other schemes and malformed URLs are rejected before a bearer API key can be sent.
 Remote custom base URLs must use `https`. Plain `http` is accepted only for local development hosts: `localhost`, `127.0.0.1`, `0.0.0.0`, and `[::1]`.
 Custom base URLs must not include usernames or passwords.
@@ -161,11 +164,11 @@ for event in chat_stream:
         answer += event["choices"][0]["delta"].get("content") or ""
 ```
 
-RunInfra `/v1/responses` is a chat-completions compatibility adapter. The gateway converts supported `input` and `instructions` values into chat messages, forwards the supported request through the chat-completions serving path, and rewraps the result into a Responses-style envelope. It does not claim full OpenAI Responses state, include, reasoning, tool, conversation-item, or background-job semantics.
+The `/v1/responses` route is a chat-completions compatibility adapter. The gateway converts supported `input` and `instructions` values into chat messages, forwards the supported request through the chat-completions serving path, and rewraps the result into a Responses-style envelope. It does not claim full OpenAI Responses state, include, reasoning, tool, conversation-item, or background-job semantics.
 
 ## Async Python runtimes
 
-`RunInfra` is intentionally sync-only in v0.3.2 and uses Python's standard
+`RunInfra` is intentionally sync-only in v0.3.3 and uses Python's standard
 library HTTP stack. FastAPI, Starlette, Django ASGI, and other asyncio apps
 should run SDK calls in a worker thread, task queue, or background job so an
 inference request does not block the event loop. Do not instantiate an

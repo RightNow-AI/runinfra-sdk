@@ -305,7 +305,7 @@ class RunInfraPythonSdkTest(unittest.TestCase):
         self.assertIn("error.body.unsupported_parameter", live_canaries)
         self.assertIn("Gateway errors expose `request_id`, `type`, and, when returned by the API", readme)
         self.assertIn("OpenAI-style `code` and `param` metadata", readme)
-        self.assertIn("RunInfra `/v1/responses` is a chat-completions compatibility adapter.", readme)
+        self.assertIn("The `/v1/responses` route is a chat-completions compatibility adapter.", readme)
         self.assertIn("forwards the supported request through the chat-completions serving path", readme)
         self.assertIn(
             "does not claim full OpenAI Responses state, include, reasoning, tool, conversation-item, or background-job semantics",
@@ -819,7 +819,7 @@ class RunInfraPythonSdkTest(unittest.TestCase):
         readme = Path(__file__).resolve().parents[1].joinpath("README.md").read_text()
 
         self.assertIn("## Async Python runtimes", readme)
-        self.assertIn("`RunInfra` is intentionally sync-only in v0.3.2", readme)
+        self.assertIn("`RunInfra` is intentionally sync-only in v0.3.3", readme)
         self.assertIn("does not block the event loop", readme)
         self.assertIn("Do not instantiate an\n`AsyncRunInfra` client", readme)
 

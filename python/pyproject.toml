@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "runinfra"
-version = "0.3.2"
+version = "0.3.3"
 description = "RunInfra SDK for optimized inference deployments across text, embeddings, image, and audio routes"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -40,7 +40,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://www.rightnowai.co/docs/sdks/open-models/native-python"
-Homepage = "https://runinfra.ai"
+Homepage = "https://www.rightnowai.co/docs/sdks/open-models/native-python"
 Issues = "https://github.com/RightNow-AI/runinfra-sdk/issues"
 Source = "https://github.com/RightNow-AI/runinfra-sdk"
 Changelog = "https://github.com/RightNow-AI/runinfra-sdk/blob/main/python/CHANGELOG.md"
