@@ -3,6 +3,14 @@
 All notable changes to the `runinfra` Python SDK are documented here. This
 project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3] - 2026-11-30
+
+### Changed
+
+- The README names RightNow, the company behind these packages, and its key step points to the RightNow quickstart.
+  No code change: the package name, the `RunInfra` client class, the `RUNINFRA_` variables and the API host keep
+  their spelling.
+
 ## [0.3.2] - 2026-11-25
 
 ### Changed

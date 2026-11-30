@@ -1,6 +1,9 @@
-# RunInfra TypeScript SDK
+# RightNow TypeScript SDK
 
-Access optimized RunInfra deployments through the verified public gateway.
+Call [RightNow](https://www.rightnowai.co) open models and deployments through the verified public gateway.
+
+The package keeps its earlier name, `@runinfra/sdk` on npm, and so do the `RunInfra` client class and the `RUNINFRA_API_KEY`
+variable, so code that uses them keeps working. Guide: https://www.rightnowai.co/docs/sdks/open-models/native-typescript
 
 Requires Node.js 18 or newer.
 
@@ -10,7 +13,7 @@ Requires Node.js 18 or newer.
 npm install @runinfra/sdk
 ```
 
-## Modality status (v0.3.2)
+## Modality status (v0.3.3)
 
 This SDK is in **beta**. The surfaces below have different verification levels:
 
@@ -32,7 +35,7 @@ error instead of silently falling back to another operation.
 ## Create a client
 
 Use a workspace-scoped key to reach verified active deployments through the `model` field.
-In the RunInfra dashboard, open Settings, API Keys, Create key, and keep Scope set to Workspace.
+Get a workspace API key from RightNow: the quickstart shows how (https://www.rightnowai.co/docs/open-models/quickstart#get-a-workspace-api-key).
 
 The Deploy tab can create a pipeline-scoped key for one optimized pipeline.
 The one-time secret is shown once after creation. Store it as `RUNINFRA_API_KEY`
@@ -67,7 +70,7 @@ const client = new RunInfra({
 
 The default base URL is `https://api.runinfra.ai/v1`.
 `pipelineId` is trimmed and URL-encoded before it is added to the base URL. Use either `pipelineId` with the default base URL, or a pipeline-scoped `baseURL` such as `https://api.runinfra.ai/v1/pipe_123`. If both point to the same pipeline, the SDK keeps the URL scoped once.
-RunInfra generated native SDK snippets prefer `pipelineId` with the root `https://api.runinfra.ai/v1` base URL. OpenAI-compatible snippets use the pipeline-scoped base URL because the OpenAI SDK has no RunInfra pipeline option.
+Generated native SDK snippets prefer `pipelineId` with the root `https://api.runinfra.ai/v1` base URL. OpenAI-compatible snippets use the pipeline-scoped base URL because the OpenAI SDK has no pipeline option.
 Custom base URLs must use `http` or `https`. Other schemes and malformed URLs are rejected before a bearer API key can be sent.
 Remote custom base URLs must use `https`. Plain `http` is accepted only for local development hosts: `localhost`, `127.0.0.1`, `0.0.0.0`, and `[::1]`.
 Custom base URLs must not include usernames or passwords.
@@ -75,12 +78,12 @@ Custom base URLs must not include query strings or fragments.
 
 ## Server-side only
 
-The TypeScript SDK targets Node.js 18 or newer. RunInfra API keys are bearer
+The TypeScript SDK targets Node.js 18 or newer. RightNow API keys are bearer
 secrets. Do not put `RUNINFRA_API_KEY` in browser code and do not initialize
 this SDK in public client bundles with a secret API key. The SDK fails closed
 when it detects a browser runtime; keep calls on a Node.js server route,
 backend proxy, API service, or backend job. Browser apps should call your own
-server first, then your server calls RunInfra with the workspace or
+server first, then your server calls RightNow with the workspace or
 pipeline-scoped key. Direct browser token flows are not supported by the public
 SDK. If you are deliberately using a controlled non-public browser-like runtime,
 pass `dangerouslyAllowBrowser: true` and own that risk.
@@ -173,7 +176,7 @@ for await (const event of chatStream) {
 }
 ```
 
-RunInfra `/v1/responses` is a chat-completions compatibility adapter. The gateway converts supported `input` and `instructions` values into chat messages, forwards the supported request through the chat-completions serving path, and rewraps the result into a Responses-style envelope. It does not claim full OpenAI Responses state, include, reasoning, tool, conversation-item, or background-job semantics.
+The `/v1/responses` route is a chat-completions compatibility adapter. The gateway converts supported `input` and `instructions` values into chat messages, forwards the supported request through the chat-completions serving path, and rewraps the result into a Responses-style envelope. It does not claim full OpenAI Responses state, include, reasoning, tool, conversation-item, or background-job semantics.
 
 ## Supported public routes
 
