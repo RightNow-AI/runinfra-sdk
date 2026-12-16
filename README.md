@@ -6,8 +6,7 @@
 [![SLSA provenance](https://img.shields.io/badge/SLSA-provenance-7eb35e?logo=sigstore)](https://docs.npmjs.com/about-package-provenance-statements)
 [![License](https://img.shields.io/badge/license-Proprietary-blue.svg)](./LICENSE)
 
-Official client SDKs for [RightNow](https://www.rightnowai.co) open models: open-weight
-models served on our GPUs through one API.
+**These SDKs get no more updates. The hosted open models they called ended on December 14, 2026.**
 
 The packages keep their earlier names, `@runinfra/sdk` on npm and `runinfra` on PyPI, and so
 do the `RunInfra` client class and the `RUNINFRA_API_KEY` variable, so code that uses them
